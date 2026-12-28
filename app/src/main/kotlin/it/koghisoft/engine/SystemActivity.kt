@@ -29,12 +29,14 @@ class SystemActivity : ListActivity() {
         super.onResume()
         busy = false; front = true
         engine.takeFailure()?.let { Toast.makeText(this, getString(R.string.not_started, it).trim(), Toast.LENGTH_LONG).show() }
+        // "Cambia gioco": si passa all'altro gioco, e alla fine si torna da dove si era partiti.
+        engine.switched()?.let { (s, k) -> val list = !direct; onNewIntent(Intent().setComponent(engine.component(s)).putExtra("game", k).putExtra("list", list)) }
         val s = Sys.of(intent.component) ?: return finish()
         // Uscendo con Home il gioco resta aperto: l'icona riporta li', non all'elenco.
         val icon = fromIcon; fromIcon = false
         val want = if (icon) intent.getStringExtra("game") else null
         if (direct && !icon) { direct = false; engine.shelf.pushLater(); return finish() }
-        if (want != null) { if (engine.back(s, want)) { direct = true; return } }
+        if (want != null) { if (engine.back(s, want)) { direct = !intent.getBooleanExtra("list", false); return } }
         else if (icon && engine.back(s, null)) return
         wanted = want != null
         val keep = if (s == sys) roms.getOrNull(screen.sel)?.key else null
@@ -112,7 +114,7 @@ class SystemActivity : ListActivity() {
         }
     }
 
-    private fun start(r: Rom, f: File, again: Boolean) { direct = wanted; wanted = false; engine.play(r, f, again) }
+    private fun start(r: Rom, f: File, again: Boolean) { direct = wanted && !intent.getBooleanExtra("list", false); wanted = false; engine.play(r, f, again) }
 
     @Volatile private var cancel = false
     private var front = false

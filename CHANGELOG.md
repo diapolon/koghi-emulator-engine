@@ -1,5 +1,9 @@
 # Novità
 
+## 0.13.0
+
+- "Cambia gioco" nel menu durante la partita: le copertine degli ultimi giochi, e si passa a un altro senza uscire. La partita in corso viene salvata.
+
 ## 0.12.0
 
 - La schermata iniziale di Koghi Game Launcher mostra gli ultimi giochi, con la copertina, e li riprende direttamente.

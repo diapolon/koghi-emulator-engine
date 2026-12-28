@@ -1771,7 +1771,7 @@ static void swr_input(void) {
     if (in->pressed[BTN_RIGHT] && swr_sel < nswr - 1) { swr_sel++; ui_sound(SND_MOVE); }
     if (in->pressed[BTN_B]) { swr_open = false; ui_sound(SND_BACK); return; }
     if (in->pressed[BTN_MENU]) { swr_open = false; menu_open = false; ui_sound(SND_BACK); return; }
-    if (!in->pressed[BTN_A]) return;
+    if (!in->pressed[BTN_A] || !nswr) return;
     if (swr[swr_sel].current) { swr_open = false; menu_open = false; ui_sound(SND_OK); return; }   /* è questo: si riprende */
     /* un core che non sa salvare lo stato perde la partita: prima si chiede */
     switch_failed = false;
@@ -1832,6 +1832,14 @@ static void sd_back(void) {
     }
 }
 
+/* le proporzioni dell'immagine sono quasi quelle del riquadro: si riempie, tagliando appena */
+static bool swr_close(SDL_Texture *img, int w, int h) {
+    int iw, ih;
+    if (SDL_QueryTexture(img, NULL, NULL, &iw, &ih) || !iw || !ih || !w || !h) return true;
+    float f = (float)iw / (float)ih * (float)h / (float)w;
+    return f > 0.8f && f < 1.25f;
+}
+
 static void swr_image(int k, int x, int y, int w, int h, int r) {
     theme_t *t = &UI.th;
     SDL_Texture *img = swr[k].img[0] ? ui_image(swr[k].img) : NULL;
@@ -1844,9 +1852,14 @@ static void swr_image(int k, int x, int y, int w, int h, int r) {
         ui_rrect(x, y, w, h, r, rgba(14, 14, 18, 255));
         SDL_Rect d = { x + (w - rw) / 2, y + (h - rh) / 2, rw, rh };
         SDL_RenderCopyEx(UI.ren, img, NULL, &d, -90.0 * swr[k].rot, NULL, SDL_FLIP_NONE);
-    } else if (img && swr[k].res) ui_image_fill(img, x, y, w, h, r);
-    else if (img) { ui_rrect(x, y, w, h, r, rgba(14, 14, 18, 255)); ui_image_fit(img, x, y, w, h); }
-    else {
+    } else if (img && swr_close(img, w, h)) ui_image_fill(img, x, y, w, h, r);
+    else if (img) {
+        /* le scatole larghe o quadrate si vedono intere, sopra una versione sfumata di sé stesse */
+        SDL_Texture *soft = ui_image_blur(img);
+        if (soft) { ui_image_fill(soft, x, y, w, h, r); ui_rrect(x, y, w, h, r, rgba(0, 0, 0, 90)); }
+        else ui_rrect(x, y, w, h, r, rgba(14, 14, 18, 255));
+        ui_image_fit(img, x, y, w, h);
+    } else {
         ui_rrect(x, y, w, h, r, with_alpha(t->text, 40));
         char fit[120];
         ui_text_fit(UI.f_small, swr[k].title, w - M(0.03f), fit, sizeof fit);
@@ -1857,8 +1870,8 @@ static void swr_image(int k, int x, int y, int w, int h, int r) {
 static void swr_draw(void) {
     theme_t *t = &UI.th;
     ui_background();   /* schermata piena nei colori del tema, come nel launcher */
-    int cw = UI.w * 34 / 100, ch = cw * 3 / 4, gap = M(0.035f), r = M(t->panel_radius) * 2;
-    int cy = UI.h * 18 / 100, cx = UI.w / 2 - cw / 2;
+    int ch = UI.h * 50 / 100, cw = ch * 5 / 7, gap = M(0.012f), r = M(t->panel_radius) * 2;
+    int cy = UI.h * 15 / 100, cx = UI.w / 2 - cw / 2;
     ui_text(UI.f_title, T("switch.title"), M(t->margin), M(0.03f), t->text, ALIGN_LEFT);
     if (!nswr) {
         ui_text(UI.f_normal, T("switch.none"), UI.w / 2, UI.h / 2, t->text_dim, ALIGN_CENTER);
@@ -2283,7 +2296,7 @@ static void menu_input(void) {
     if (row_disabled(*s)) { ui_sound(SND_ERROR); return; }
     switch (*s) {
     case MI_RESUME: menu_open = false; break;
-    case MI_SWITCH: swr_load(); swr_sel = nswr > 1 ? 1 : 0; swr_open = true; break;   /* sull'ultima partita prima di questa */
+    case MI_SWITCH: swr_load(); swr_sel = nswr > 1 && swr[0].current ? 1 : 0; swr_open = true; break;   /* sull'ultima partita prima di questa */
     case MI_SAVE: ui_toast(T(state_save(false) ? "game.state_saved" : "game.save_failed")); break;
     case MI_LOAD: saves_load(gcfg.slot); break;   /* prima la partita in corso nel salvataggio automatico (GIO-03) */
     case MI_TARGET: case MI_ASPECT: case MI_FILTER: case MI_BEZEL: case MI_ROTATE: case MI_CPU: case MI_DISC: main_change(*s, 1); return;

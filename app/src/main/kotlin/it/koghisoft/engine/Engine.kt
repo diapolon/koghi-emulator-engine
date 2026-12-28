@@ -417,6 +417,7 @@ class Engine(val ctx: Context) {
         if (r.sys == Sys.MSX) msxBios(root)
         takeFailure()
         played(r)
+        writeSwitch(root)
         val args = mutableListOf("--root", root.path, "--core", "$root/Cores/${r.sys.core}_libretro.so", "--rom", file.path,
             "--title", r.title, "--system", r.sys.id, "--key", r.key)
         // Le prove di ColecoVision e Intellivision hanno un avvio loro al posto del BIOS vero.
@@ -426,6 +427,30 @@ class Engine(val ctx: Context) {
         if (report != null) args += listOf("--auto-test", report.path)
         ctx.startActivity(PlayActivity.intent(ctx, args.toTypedArray(), swap, touch && report == null, if (report == null) mark(r) else null))
     }
+
+    // ------------------------------------------------------------ cambia gioco
+
+    /** Le ultime partite per "Cambia gioco" nel menu, quella che parte in testa. */
+    private fun writeSwitch(root: File) = runCatching {
+        fun clean(t: String) = t.replace(Regex("[\\t\\r\\n]"), " ")
+        File(root, "System/cambio.txt").delete()
+        File(root, "System/cambio.tsv").writeText(recent(8, emptySet()).joinToString("") { g ->
+            val state = File(home, "Saves/${g.sys.id}/${g.key}.auto.state")
+            val image = cover(g.sys, g.key) ?: File(state.path + ".png").takeIf { g.paused && it.exists() }
+            listOf(g.sys.id, g.key, clean(g.title), g.sys.title, if (g.paused) "1" else "0", image?.path ?: "-", (if (g.paused) state.lastModified() else g.time) / 1000, 0).joinToString("\t") + "\n"
+        })
+    }
+
+    /** Il gioco scelto con "Cambia gioco" nella partita appena chiusa, detto una volta sola. */
+    fun switched(): Pair<Sys, String>? = runCatching {
+        val f = File(ctx.filesDir, "m/System/cambio.txt")
+        if (!f.exists()) return null
+        // Una scelta vecchia non deve far partire niente quando si apre un elenco.
+        val fresh = System.currentTimeMillis() - f.lastModified() in -5_000L..60_000L
+        val (s, k) = f.readText().trimEnd('\n').split('\t', limit = 2)
+        f.delete()
+        Sys.entries.firstOrNull { it.id == s }?.takeIf { fresh }?.let { it to k }
+    }.getOrNull()
 
     // ------------------------------------------------------------ prova automatica
 
@@ -454,7 +479,7 @@ class Engine(val ctx: Context) {
 
     // ------------------------------------------------------------ voci fra le app
 
-    private fun component(s: Sys) = ComponentName(ctx.packageName, "it.koghisoft.engine.${s.alias}")
+    fun component(s: Sys) = ComponentName(ctx.packageName, "it.koghisoft.engine.${s.alias}")
 
     fun shown(s: Sys) = when (ctx.packageManager.getComponentEnabledSetting(component(s))) {
         PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true

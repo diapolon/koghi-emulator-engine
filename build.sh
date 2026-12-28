@@ -5,13 +5,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ABIS=${1:-arm64-v8a}
 BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); JAR=$ANDROID_HOME/platforms/android-36/android.jar
-S=app/src/main; O=build/manual; NAME=${VERSION_NAME:-0.12.0}
+S=app/src/main; O=build/manual; NAME=${VERSION_NAME:-0.13.0}
 rm -rf $O; mkdir -p $O/{gen,cls,dex,assets,apk}
 (cd assets-src && zip -qr ../$O/assets/mosaik.zip .)
 "$BT/aapt2" compile --dir $S/res -o $O/res.zip
 sed 's/<manifest /<manifest package="it.koghisoft.engine" /' $S/AndroidManifest.xml > $O/AndroidManifest.xml
 "$BT/aapt2" link -o $O/u.apk -I "$JAR" --manifest $O/AndroidManifest.xml --java $O/gen -A $O/assets \
-  --min-sdk-version 26 --target-sdk-version 36 --version-code "${VERSION_CODE:-19}" --version-name "$NAME" $O/res.zip
+  --min-sdk-version 26 --target-sdk-version 36 --version-code "${VERSION_CODE:-20}" --version-name "$NAME" $O/res.zip
 SDLJ=native/src/sdl/android-project/app/src/main/java
 "$KOTLIN_HOME/bin/kotlinc" $S/kotlin $S/java $O/gen $SDLJ -cp "$JAR" -jvm-target 17 -no-reflect -d $O/cls
 javac -nowarn -source 17 -target 17 -cp "$JAR:$O/cls" -d $O/cls $(find $O/gen $S/java $SDLJ -name '*.java') 2>&1 | grep -A2 'error:' || true
@@ -30,7 +30,7 @@ rm -f build/*.idsig; ls -l build/*.apk
 if [ -n "${BUNDLETOOL:-}" ]; then
   B=$O/aab; mkdir -p $B/{m/manifest,m/dex}
   "$BT/aapt2" link --proto-format -o $B/p.apk -I "$JAR" --manifest $O/AndroidManifest.xml -A $O/assets \
-    --min-sdk-version 26 --target-sdk-version 36 --version-code "${VERSION_CODE:-19}" --version-name "$NAME" $O/res.zip
+    --min-sdk-version 26 --target-sdk-version 36 --version-code "${VERSION_CODE:-20}" --version-name "$NAME" $O/res.zip
   (cd $B/m && unzip -qo ../p.apk && mv AndroidManifest.xml manifest/)
   cp $O/dex/classes.dex $B/m/dex/
   [ -d $O/apk/lib ] && cp -r $O/apk/lib $B/m/
