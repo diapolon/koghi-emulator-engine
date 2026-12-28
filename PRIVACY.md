@@ -8,3 +8,14 @@ Koghi Emulator Engine non raccoglie dati, non ha pubblicità, statistiche o acco
   cui si scaricano: `thumbnails.libretro.com` e, per gli elenchi dei nomi, `raw.githubusercontent.com` (GitHub).
 
 Contatto: info@koghisoft.it
+
+## English
+
+Koghi Emulator Engine does not collect data and has no ads, analytics or accounts.
+
+- **Files**: it only reads the folders you choose and its own. It writes to its own folder (saves, BIOS, images, game copies) and, if
+  you choose one, to your main folder. Nothing leaves the device.
+- **Internet**: only when you ask to download game covers. Game names and your IP address reach the servers they come from:
+  `thumbnails.libretro.com` and, for the name lists, `raw.githubusercontent.com` (GitHub).
+
+Contact: info@koghisoft.it

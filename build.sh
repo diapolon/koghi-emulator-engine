@@ -25,3 +25,19 @@ KS=${KS:-app/test.keystore}
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass "${KS_PASS:-android}" -keypass "${KS_PASS:-android}" -alias prova -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Prova" >/dev/null 2>&1
 "$BT/apksigner" sign --ks "$KS" --ks-pass "pass:${KS_PASS:-android}" --out build/koghi-emulator-engine-$NAME-${ABIS// /+}.apk $O/a.apk
 rm -f build/*.idsig; ls -l build/*.apk
+
+# Pacchetto per il Play Store: BUNDLETOOL=.../bundletool-all.jar. Esce senza firma: la mette chi pubblica, con jarsigner.
+if [ -n "${BUNDLETOOL:-}" ]; then
+  B=$O/aab; mkdir -p $B/{m/manifest,m/dex}
+  "$BT/aapt2" link --proto-format -o $B/p.apk -I "$JAR" --manifest $O/AndroidManifest.xml -A $O/assets \
+    --min-sdk-version 26 --target-sdk-version 36 --version-code "${VERSION_CODE:-18}" --version-name "$NAME" $O/res.zip
+  (cd $B/m && unzip -qo ../p.apk && mv AndroidManifest.xml manifest/)
+  cp $O/dex/classes.dex $B/m/dex/
+  [ -d $O/apk/lib ] && cp -r $O/apk/lib $B/m/
+  (cd $B/m && rm -f ../base.zip && zip -qrD ../base.zip .)
+  # Le librerie devono finire su disco: il motore le apre per percorso.
+  echo '{"optimizations":{"uncompressNativeLibraries":{"enabled":false},"splitsConfig":{"splitDimension":[{"value":"LANGUAGE","negate":true}]}}}' > $B/config.json
+  rm -f build/*.aab
+  java -jar "$BUNDLETOOL" build-bundle --modules=$B/base.zip --config=$B/config.json --output=build/koghi-emulator-engine-$NAME.aab
+  ls -l build/*.aab
+fi
