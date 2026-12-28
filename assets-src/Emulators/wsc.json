@@ -1,0 +1,36 @@
+{
+  "name": "WonderSwan Color",
+  "core": "mednafen_wswan_libretro",
+  "roms": "Roms/WSC",
+  "extensions": [
+    "wsc"
+  ],
+  "kind": "console",
+  "art": "handheld-wide",
+  "short": "WSC",
+  "thumbnails": "Bandai - WonderSwan Color",
+  "order": 56,
+  "guide": {
+    "it": [
+      "@folder Roms/WSC (.wsc)"
+    ],
+    "en": [
+      "@folder Roms/WSC (.wsc)"
+    ],
+    "es": [
+      "@folder Roms/WSC (.wsc)"
+    ],
+    "fr": [
+      "@folder Roms/WSC (.wsc)"
+    ],
+    "de": [
+      "@folder Roms/WSC (.wsc)"
+    ],
+    "pt": [
+      "@folder Roms/WSC (.wsc)"
+    ]
+  },
+  "guide_pad": [
+    ["Menu", "MENU"]
+  ]
+}

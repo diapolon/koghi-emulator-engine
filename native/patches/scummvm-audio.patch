@@ -1,0 +1,29 @@
+--- a/backends/platform/libretro/src/libretro-core.cpp	2026-12-27 19:12:27.984217640 +0000
++++ b/backends/platform/libretro/src/libretro-core.cpp	2026-12-27 19:12:28.058336300 +0000
+@@ -253,13 +253,9 @@
+ 	uint32 samples_produced;
+ 	uint16 samples_buffer_size = retro_setting_get_audio_samples_buffer_size();
+ 
+-	/* Pace audio against elapsed wall time instead of a fixed sample_rate/frame_rate
+-	 * batch, so output stays at sample_rate even when the frontend runs retro_run()
+-	 * above or below frame_rate (a slow frontend would otherwise underrun the audio
+-	 * buffer). Video stays frame-locked. */
+-	retro_time_t now_usec = cpu_features_get_time_usec();
+-	float samples_target = (float)sample_rate * (float)(now_usec - audio_last_time_usec) / 1000000.0f;
+-	audio_last_time_usec = now_usec;
++	/* Koghi: il motore usa l'audio in coda come orologio, quindi ogni fotogramma ne consegna sempre la stessa quantita',
++	 * anche in silenzio. Con quella presa dal tempo reale nessuno dei due frena l'altro: gioco veloce e audio a scatti. */
++	float samples_target = audio_samples_per_frame;
+ 
+ 	/* Samples_target is decimal; get integer component */
+ 	samples_to_read = (uint32)samples_target;
+@@ -294,7 +290,8 @@
+ 		av_status &= ~AUDIO_STATUS_MUTE;
+ 	else {
+ 		av_status |= AUDIO_STATUS_MUTE;
+-		return;
++		memset(audio_sample_buffer, 0, samples_to_read * 2 * sizeof(int16));
++		samples_produced = samples_to_read;
+ 	}
+ 
+ 	/* Workaround for a RetroArch audio driver

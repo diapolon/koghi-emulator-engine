@@ -1,0 +1,47 @@
+{
+  "name": "ColecoVision",
+  "core": "gearcoleco_libretro",
+  "roms": "Roms/COLECO",
+  "extensions": [
+    "col",
+    "cv",
+    "rom",
+    "zip"
+  ],
+  "kind": "console",
+  "short": "Coleco",
+  "thumbnails": "Coleco - ColecoVision",
+  "bios": [
+    "colecovision.rom"
+  ],
+  "order": 28,
+  "guide": {
+    "it": [
+      "@folder Roms/COLECO (.col .cv .rom .zip)",
+      "@chip Bios (colecovision.rom, obbligatorio)"
+    ],
+    "en": [
+      "@folder Roms/COLECO (.col .cv .rom .zip)",
+      "@chip Bios (colecovision.rom, required)"
+    ],
+    "es": [
+      "@folder Roms/COLECO (.col .cv .rom .zip)",
+      "@chip Bios (colecovision.rom, obligatoria)"
+    ],
+    "fr": [
+      "@folder Roms/COLECO (.col .cv .rom .zip)",
+      "@chip Bios (colecovision.rom, obligatoire)"
+    ],
+    "de": [
+      "@folder Roms/COLECO (.col .cv .rom .zip)",
+      "@chip Bios (colecovision.rom, nötig)"
+    ],
+    "pt": [
+      "@folder Roms/COLECO (.col .cv .rom .zip)",
+      "@chip Bios (colecovision.rom, obrigatória)"
+    ]
+  },
+  "guide_pad": [
+    ["Menu", "MENU"]
+  ]
+}

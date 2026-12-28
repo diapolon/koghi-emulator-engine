@@ -1,0 +1,37 @@
+diff -ru a/libretro/libretro-core.c b/libretro/libretro-core.c
+--- a/libretro/libretro-core.c	2026-12-27 20:14:42.298236487 +0000
++++ b/libretro/libretro-core.c	2026-12-27 20:14:42.354079191 +0000
+@@ -4,7 +4,8 @@
+ #include "libretro-graph.h"
+ #include "libretro-vkbd.h"
+ 
+-#include "retrodep/WHDLoad_files.zip.c"
++/* Koghi: tolti i file di WHDLoad, che contengono programmi di AmigaOS non liberi. Funziona ancora per chi ha gia' la sua
++ * cartella WHDLoad fra i salvataggi. */
+ #include "retrodep/WHDLoad_prefs.gz.c"
+ 
+ #include "sysdeps.h"
+@@ -6860,23 +6861,6 @@
+                if (!path_is_directory(whdload_path) || (path_is_directory(whdload_path) && !path_is_directory(whdload_c_path)))
+                {
+                   log_cb(RETRO_LOG_INFO, "WHDLoad image directory \"%s\" not found, attempting to create...\n", whdload_path);
+-                  path_mkdir(whdload_path);
+-
+-                  char whdload_files_zip_path[RETRO_PATH_MAX];
+-                  path_join(whdload_files_zip_path, retro_save_directory, "WHDLoad_files.zip");
+-
+-                  FILE *whdload_files_zip_fp;
+-                  if ((whdload_files_zip_fp = fopen(whdload_files_zip_path, "wb")))
+-                  {
+-                     /* Write ZIP */
+-                     fwrite(whdload_WHDLoad_files_zip, whdload_WHDLoad_files_zip_len, 1, whdload_files_zip_fp);
+-                     fclose(whdload_files_zip_fp);
+-
+-                     /* Extract ZIP */
+-                     zip_uncompress(whdload_files_zip_path, whdload_path, NULL);
+-                     retro_remove(whdload_files_zip_path);
+-                  }
+-
+                   if (!path_is_directory(whdload_c_path))
+                      log_cb(RETRO_LOG_ERROR, "Unable to create WHDLoad image directory: \"%s\".\n", whdload_path);
+                }

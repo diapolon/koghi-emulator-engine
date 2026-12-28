@@ -1,0 +1,47 @@
+{
+  "name": "Game Boy Advance",
+  "core": "mgba_libretro",
+  "roms": "Roms/GBA",
+  "extensions": ["gba", "zip"],
+  "kind": "console",
+  "art": "handheld-wide",
+  "short": "GBA",
+  "thumbnails": "Nintendo - Game Boy Advance",
+  "order": 52,
+  "guide": {
+    "it": [
+      "@folder Roms/GBA (.gba .zip)",
+      "@chip Bios (gba_bios.bin, facoltativo)"
+    ],
+    "en": [
+      "@folder Roms/GBA (.gba .zip)",
+      "@chip Bios (gba_bios.bin, optional)"
+    ],
+    "es": [
+      "@folder Roms/GBA (.gba .zip)",
+      "@chip Bios (gba_bios.bin, opcional)"
+    ],
+    "fr": [
+      "@folder Roms/GBA (.gba .zip)",
+      "@chip Bios (gba_bios.bin, facultatif)"
+    ],
+    "de": [
+      "@folder Roms/GBA (.gba .zip)",
+      "@chip Bios (gba_bios.bin, optional)"
+    ],
+    "pt": [
+      "@folder Roms/GBA (.gba .zip)",
+      "@chip Bios (gba_bios.bin, opcional)"
+    ]
+  },
+  "guide_pad": [
+    ["A", "A"],
+    ["B", "B"],
+    ["L", "L1"],
+    ["R", "R1"],
+    ["@dpad", "@dpad"],
+    ["Select", "SELECT"],
+    ["Start", "START"],
+    ["Menu", "MENU"]
+  ]
+}

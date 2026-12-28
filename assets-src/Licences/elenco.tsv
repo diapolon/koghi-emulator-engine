@@ -1,0 +1,41 @@
+Koghi Emulator Engine	MIT	koghi-emulator-engine.txt	questo repository
+FCEUmm	GPL-2.0-or-later	fceumm.txt	https://github.com/libretro/libretro-fceumm/tree/e0f3086a8104f8fbbe49a2615b10401504a9533f
+Gambatte	GPL-2.0	gambatte.txt	https://github.com/libretro/gambatte-libretro/tree/77f2567d718b8973d02caa2daa8dce4953faf811
+mGBA	MPL-2.0	mgba.txt	https://github.com/libretro/mgba/tree/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+Beetle PCE Fast	GPL-2.0-or-later	fceumm.txt	https://github.com/libretro/beetle-pce-fast-libretro/tree/2de1ce1c3f237b161c126c54ba407990bb86d1e9
+PCSX ReARMed	GPL-2.0-or-later	pcsx-rearmed.txt	https://github.com/libretro/pcsx_rearmed/tree/7b0e8f8fadfbce3d170d195b9d9eecaabfa08c8e
+Snes9x	solo uso non commerciale	snes9x.txt	https://github.com/libretro/snes9x/tree/fae2fea08f74180759ef540ee94259213f503480
+Genesis Plus GX	solo uso non commerciale	genesis-plus-gx.txt	https://github.com/libretro/Genesis-Plus-GX/tree/b9c2316441978d4015ba30e9a95d9b0e6f8ee981
+FinalBurn Neo	solo uso non commerciale	finalburn-neo.txt	https://github.com/libretro/FBNeo/tree/d15071abf14191eebb4a5d7c7147398edcf237c8
+MAME 2003-Plus	solo uso non commerciale	mame-2003-plus.txt	https://github.com/libretro/mame2003-plus-libretro/tree/d41198a39d3325cbab613a21e8226f6c94b90059
+Beetle VB	GPL-2.0-or-later	fceumm.txt	https://github.com/libretro/beetle-vb-libretro/tree/d5ae54c8e23b
+Beetle NeoPop	GPL-2.0-or-later	fceumm.txt	https://github.com/libretro/beetle-ngp-libretro/tree/a50d5ac288a8
+Beetle WonderSwan	GPL-2.0-or-later	fceumm.txt	https://github.com/libretro/beetle-wswan-libretro/tree/4b01295838ea
+PokeMini	GPL-3.0-or-later	pokemini.txt	https://github.com/libretro/PokeMini/tree/132111b76343
+Stella 2014	GPL-2.0	stella-2014.txt	https://github.com/libretro/stella2014-libretro/tree/7d1361e407e6
+ProSystem	GPL-2.0-or-later	prosystem.txt	https://github.com/libretro/prosystem-libretro/tree/8a88014287c7
+Handy	zlib	handy.txt	https://github.com/libretro/libretro-handy/tree/bc55d462f0b2
+Gearcoleco	GPL-3.0-or-later	gearcoleco.txt	https://github.com/drhelius/Gearcoleco/tree/2805e70fd56c
+FreeIntv	GPL-2.0-or-later	freeintv.txt	https://github.com/libretro/FreeIntv/tree/ef3e0fe322be
+Fuse	GPL-3.0	fuse.txt	https://github.com/libretro/fuse-libretro/tree/e997e2bc32c8
+ROM ZX Spectrum (in Fuse)	© Amstrad, distribuzione permessa	rom-zx-spectrum-in-fuse.txt	https://github.com/libretro/fuse-libretro/tree/e997e2bc32c8
+blueMSX	GPL-2.0-or-later	bluemsx.txt	https://github.com/libretro/blueMSX-libretro/tree/e3086eb5d36d
+C-BIOS	BSD-2-Clause	c-bios.txt	https://cbios.sourceforge.net
+VICE	GPL-2.0-or-later	vice.txt	https://github.com/libretro/vice-libretro/tree/76cde0b2cc4e
+Open ROMs (Commodore 64)	LGPL-3.0-or-later, MIT	open-roms-commodore-64.txt	https://github.com/MEGA65/open-roms/tree/ad178dbe4d48cd6a317737a8e0e7e662f7e33d32
+PUAE	GPL-2.0-or-later	puae.txt	https://github.com/libretro/libretro-uae/tree/cf9ae8b26fdb9a8c81f49cb4cc2345df9e758c53
+AROS Kickstart (in PUAE)	AROS Public License 1.1	aros-kickstart-in-puae.txt	https://github.com/aros-development-team/AROS
+HRTmon (in PUAE)	GPL-2.0-or-later	hrtmon-in-puae.txt	https://aminet.net/package/dev/debug/HRTmon
+DOSBox Pure	GPL-3.0-or-later nel complesso	gearcoleco.txt	https://github.com/libretro/dosbox-pure/tree/e39497e7c2a32c67c26e6598dd14f6d58c384bfd
+ScummVM	GPL-3.0-or-later	gearcoleco.txt	https://github.com/scummvm/scummvm/tree/7d2709da5136866589f7602f5f5a7b17de03420e
+Roland_SC-55.sf2 (in ScummVM)	GPL-3.0-or-later	roland-sc-55-sf2-in-scummvm.txt	https://github.com/scummvm/scummvm/tree/7d2709da5136866589f7602f5f5a7b17de03420e
+SDL2	zlib	sdl2.txt	https://github.com/libsdl-org/SDL/tree/release-2.30.11
+SDL_ttf	zlib	sdl-ttf.txt	https://github.com/libsdl-org/SDL_ttf/tree/release-2.24.0
+SDL_image	zlib	sdl-image.txt	https://github.com/libsdl-org/SDL_image/tree/release-2.8.4
+FreeType	FTL	freetype.txt	https://freetype.org
+Kotlin	Apache-2.0	kotlin.txt	https://github.com/JetBrains/kotlin
+Nunito	OFL-1.1	nunito.txt	https://fonts.google.com/specimen/Nunito
+GPL 2, testo		hrtmon-in-puae.txt	
+GPL 3, testo		gearcoleco.txt	
+LGPL 3, testo		lgpl-3-testo.txt	
+Librerie dentro i core		librerie.txt	

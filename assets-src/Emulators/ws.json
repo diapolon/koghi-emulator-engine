@@ -1,0 +1,36 @@
+{
+  "name": "WonderSwan",
+  "core": "mednafen_wswan_libretro",
+  "roms": "Roms/WS",
+  "extensions": [
+    "ws"
+  ],
+  "kind": "console",
+  "art": "handheld-wide",
+  "short": "WS",
+  "thumbnails": "Bandai - WonderSwan",
+  "order": 55,
+  "guide": {
+    "it": [
+      "@folder Roms/WS (.ws)"
+    ],
+    "en": [
+      "@folder Roms/WS (.ws)"
+    ],
+    "es": [
+      "@folder Roms/WS (.ws)"
+    ],
+    "fr": [
+      "@folder Roms/WS (.ws)"
+    ],
+    "de": [
+      "@folder Roms/WS (.ws)"
+    ],
+    "pt": [
+      "@folder Roms/WS (.ws)"
+    ]
+  },
+  "guide_pad": [
+    ["Menu", "MENU"]
+  ]
+}

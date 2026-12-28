@@ -1,0 +1,39 @@
+{
+  "name": "Game Boy",
+  "core": "gambatte_libretro",
+  "roms": "Roms/GB",
+  "extensions": ["gb", "dmg", "zip"],
+  "kind": "console",
+  "art": "handheld",
+  "short": "Game Boy",
+  "thumbnails": "Nintendo - Game Boy",
+  "order": 50,
+  "guide": {
+    "it": [
+      "@folder Roms/GB (.gb .zip)"
+    ],
+    "en": [
+      "@folder Roms/GB (.gb .zip)"
+    ],
+    "es": [
+      "@folder Roms/GB (.gb .zip)"
+    ],
+    "fr": [
+      "@folder Roms/GB (.gb .zip)"
+    ],
+    "de": [
+      "@folder Roms/GB (.gb .zip)"
+    ],
+    "pt": [
+      "@folder Roms/GB (.gb .zip)"
+    ]
+  },
+  "guide_pad": [
+    ["A", "A"],
+    ["B", "B"],
+    ["@dpad", "@dpad"],
+    ["Select", "SELECT"],
+    ["Start", "START"],
+    ["Menu", "MENU"]
+  ]
+}

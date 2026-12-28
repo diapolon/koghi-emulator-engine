@@ -1,0 +1,53 @@
+{
+  "name": "PC Engine CD",
+  "core": "mednafen_pce_fast_libretro",
+  "roms": "Roms/PCECD",
+  "extensions": [
+    "chd",
+    "cue",
+    "ccd",
+    "m3u"
+  ],
+  "kind": "console",
+  "art": "disc-white",
+  "short": "PCE CD",
+  "thumbnails": "NEC - PC Engine CD - TurboGrafx-CD",
+  "bios": [
+    "syscard3.pce"
+  ],
+  "order": 46,
+  "guide": {
+    "it": [
+      "@folder Roms/PCECD (.chd .cue .ccd, .m3u per più dischi)",
+      "@chip Bios (syscard3.pce, obbligatorio)"
+    ],
+    "en": [
+      "@folder Roms/PCECD (.chd .cue .ccd, .m3u for several discs)",
+      "@chip Bios (syscard3.pce, required)"
+    ],
+    "es": [
+      "@folder Roms/PCECD (.chd .cue .ccd, .m3u para varios discos)",
+      "@chip Bios (syscard3.pce, obligatoria)"
+    ],
+    "fr": [
+      "@folder Roms/PCECD (.chd .cue .ccd, .m3u pour plusieurs disques)",
+      "@chip Bios (syscard3.pce, obligatoire)"
+    ],
+    "de": [
+      "@folder Roms/PCECD (.chd .cue .ccd, .m3u für mehrere Discs)",
+      "@chip Bios (syscard3.pce, nötig)"
+    ],
+    "pt": [
+      "@folder Roms/PCECD (.chd .cue .ccd, .m3u para vários discos)",
+      "@chip Bios (syscard3.pce, obrigatória)"
+    ]
+  },
+  "guide_pad": [
+    ["I", "A"],
+    ["II", "B"],
+    ["@dpad", "@dpad"],
+    ["Select", "SELECT"],
+    ["Run", "START"],
+    ["Menu", "MENU"]
+  ]
+}

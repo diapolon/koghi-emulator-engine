@@ -1,0 +1,50 @@
+{
+  "name": "Nintendo NES",
+  "core": "fceumm_libretro",
+  "roms": "Roms/NES",
+  "extensions": [
+    "nes",
+    "fds",
+    "unf",
+    "unif",
+    "zip"
+  ],
+  "kind": "console",
+  "art": "nes",
+  "thumbnails": "Nintendo - Nintendo Entertainment System",
+  "order": 30,
+  "guide": {
+    "it": [
+      "@folder Roms/NES (.nes .fds .unf .zip)",
+      "@chip Bios (disksys.rom, per i giochi .fds)"
+    ],
+    "en": [
+      "@folder Roms/NES (.nes .fds .unf .zip)",
+      "@chip Bios (disksys.rom, for .fds games)"
+    ],
+    "es": [
+      "@folder Roms/NES (.nes .fds .unf .zip)",
+      "@chip Bios (disksys.rom, para los juegos .fds)"
+    ],
+    "fr": [
+      "@folder Roms/NES (.nes .fds .unf .zip)",
+      "@chip Bios (disksys.rom, pour les jeux .fds)"
+    ],
+    "de": [
+      "@folder Roms/NES (.nes .fds .unf .zip)",
+      "@chip Bios (disksys.rom, für .fds-Spiele)"
+    ],
+    "pt": [
+      "@folder Roms/NES (.nes .fds .unf .zip)",
+      "@chip Bios (disksys.rom, para os jogos .fds)"
+    ]
+  },
+  "guide_pad": [
+    ["A", "A"],
+    ["B", "B"],
+    ["@dpad", "@dpad"],
+    ["Select", "SELECT"],
+    ["Start", "START"],
+    ["Menu", "MENU"]
+  ]
+}

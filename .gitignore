@@ -1,0 +1,12 @@
+build/
+native/src/
+native/build/
+native/out/
+.idea/
+local.properties
+*.jks
+*.keystore
+__pycache__/
+*.p12
+*.apk
+*.aab

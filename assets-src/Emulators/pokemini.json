@@ -1,0 +1,42 @@
+{
+  "name": "Pokémon mini",
+  "core": "pokemini_libretro",
+  "roms": "Roms/POKEMINI",
+  "extensions": [
+    "min"
+  ],
+  "kind": "console",
+  "art": "handheld",
+  "short": "Mini",
+  "thumbnails": "Nintendo - Pokemon Mini",
+  "order": 57,
+  "guide": {
+    "it": [
+      "@folder Roms/POKEMINI (.min)",
+      "@chip Bios (bios.min, facoltativo)"
+    ],
+    "en": [
+      "@folder Roms/POKEMINI (.min)",
+      "@chip Bios (bios.min, optional)"
+    ],
+    "es": [
+      "@folder Roms/POKEMINI (.min)",
+      "@chip Bios (bios.min, opcional)"
+    ],
+    "fr": [
+      "@folder Roms/POKEMINI (.min)",
+      "@chip Bios (bios.min, facultatif)"
+    ],
+    "de": [
+      "@folder Roms/POKEMINI (.min)",
+      "@chip Bios (bios.min, optional)"
+    ],
+    "pt": [
+      "@folder Roms/POKEMINI (.min)",
+      "@chip Bios (bios.min, opcional)"
+    ]
+  },
+  "guide_pad": [
+    ["Menu", "MENU"]
+  ]
+}

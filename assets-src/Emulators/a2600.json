@@ -1,0 +1,40 @@
+{
+  "name": "Atari 2600",
+  "core": "stella2014_libretro",
+  "roms": "Roms/A2600",
+  "extensions": [
+    "a26",
+    "bin"
+  ],
+  "kind": "console",
+  "short": "2600",
+  "thumbnails": "Atari - 2600",
+  "order": 26,
+  "guide": {
+    "it": [
+      "@folder Roms/A2600 (.a26 .bin)"
+    ],
+    "en": [
+      "@folder Roms/A2600 (.a26 .bin)"
+    ],
+    "es": [
+      "@folder Roms/A2600 (.a26 .bin)"
+    ],
+    "fr": [
+      "@folder Roms/A2600 (.a26 .bin)"
+    ],
+    "de": [
+      "@folder Roms/A2600 (.a26 .bin)"
+    ],
+    "pt": [
+      "@folder Roms/A2600 (.a26 .bin)"
+    ]
+  },
+  "guide_pad": [
+    [{"it": "Fuoco", "en": "Fire", "es": "Disparo", "fr": "Tir", "de": "Feuer", "pt": "Disparo"}, "B"],
+    ["@dpad", "@dpad"],
+    ["Select", "SELECT"],
+    ["Reset", "START"],
+    ["Menu", "MENU"]
+  ]
+}

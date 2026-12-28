@@ -1,0 +1,16 @@
+--- a/backends/platform/libretro/src/libretro-os-events.cpp	2026-12-27 19:17:36.086318229 +0000
++++ b/backends/platform/libretro/src/libretro-os-events.cpp	2026-12-27 19:17:57.343229053 +0000
+@@ -50,7 +50,12 @@
+ 	uint32 elapsed_time = 0;
+ 
+ 	while (elapsed_time < msecs) {
+-		if (!((LibretroTimerManager *)_timerManager)->checkThread(THREAD_SWITCH_DELAY))
++		/* Koghi: se l'attesa arriva comunque al prossimo scambio, si cede subito il fotogramma invece di restare fermi qui.
++		 * Altrimenti ogni fotogramma perde meta' del suo tempo senza far niente. */
++		LibretroTimerManager *timer = (LibretroTimerManager *)_timerManager;
++		if (msecs - elapsed_time >= timer->timeToNextSwitch())
++			timer->switchThread(THREAD_SWITCH_DELAY);
++		else
+ 			usleep(1000);
+ 		elapsed_time = getMillis() - start_time;
+ 	}

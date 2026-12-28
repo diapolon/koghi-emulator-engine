@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo le impostazioni: i dati del motore si ricreano, salvataggi e BIOS stanno in Koghi. -->
+<data-extraction-rules>
+    <cloud-backup><include domain="sharedpref" path="." /></cloud-backup>
+    <device-transfer><include domain="sharedpref" path="." /></device-transfer>
+</data-extraction-rules>

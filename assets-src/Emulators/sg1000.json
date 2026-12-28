@@ -1,0 +1,41 @@
+{
+  "name": "SG-1000",
+  "core": "genesis_plus_gx_libretro",
+  "roms": "Roms/SG1000",
+  "extensions": [
+    "sg",
+    "sc",
+    "zip"
+  ],
+  "kind": "console",
+  "short": "SG-1000",
+  "thumbnails": "Sega - SG-1000",
+  "order": 40,
+  "guide": {
+    "it": [
+      "@folder Roms/SG1000 (.sg .sc .zip)"
+    ],
+    "en": [
+      "@folder Roms/SG1000 (.sg .sc .zip)"
+    ],
+    "es": [
+      "@folder Roms/SG1000 (.sg .sc .zip)"
+    ],
+    "fr": [
+      "@folder Roms/SG1000 (.sg .sc .zip)"
+    ],
+    "de": [
+      "@folder Roms/SG1000 (.sg .sc .zip)"
+    ],
+    "pt": [
+      "@folder Roms/SG1000 (.sg .sc .zip)"
+    ]
+  },
+  "guide_pad": [
+    ["1", "B"],
+    ["2", "A"],
+    ["@dpad", "@dpad"],
+    [{"it": "Pausa", "en": "Pause", "es": "Pausa", "fr": "Pause", "de": "Pause", "pt": "Pausa"}, "START"],
+    ["Menu", "MENU"]
+  ]
+}

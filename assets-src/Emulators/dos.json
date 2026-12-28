@@ -1,0 +1,66 @@
+{
+  "name": "DOS",
+  "core": "dosbox_pure_libretro",
+  "roms": "Roms/DOS",
+  "extensions": [
+    "zip",
+    "dosz",
+    "exe",
+    "com",
+    "bat",
+    "iso",
+    "chd",
+    "cue",
+    "img",
+    "ima",
+    "vhd",
+    "m3u",
+    "conf"
+  ],
+  "kind": "console",
+  "art": "pc",
+  "short": "DOS",
+  "thumbnails": "DOS",
+  "order": 79,
+  "options": {
+    "dosbox_pure_on_screen_keyboard": "true",
+    "dosbox_pure_mouse_input": "true"
+  },
+  "guide": {
+    "it": [
+      "@folder Roms/DOS (uno zip per gioco)"
+    ],
+    "en": [
+      "@folder Roms/DOS (one zip per game)"
+    ],
+    "es": [
+      "@folder Roms/DOS (un zip por juego)"
+    ],
+    "fr": [
+      "@folder Roms/DOS (un zip par jeu)"
+    ],
+    "de": [
+      "@folder Roms/DOS (ein Zip pro Spiel)"
+    ],
+    "pt": [
+      "@folder Roms/DOS (um zip por jogo)"
+    ]
+  },
+  "guide_pad": [
+    [
+      {
+        "it": "Tastiera a schermo",
+        "en": "On-screen keyboard",
+        "es": "Teclado en pantalla",
+        "fr": "Clavier à l'écran",
+        "de": "Bildschirmtastatur",
+        "pt": "Teclado no ecrã"
+      },
+      "SELECT"
+    ],
+    [
+      "Menu",
+      "MENU"
+    ]
+  ]
+}

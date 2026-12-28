@@ -1,0 +1,56 @@
+{
+  "name": "PlayStation",
+  "core": "pcsx_rearmed_libretro",
+  "roms": "Roms/PS",
+  "extensions": [
+    "chd",
+    "cue",
+    "pbp",
+    "m3u"
+  ],
+  "kind": "console",
+  "art": "disc",
+  "short": "PS1",
+  "thumbnails": "Sony - PlayStation",
+  "order": 70,
+  "guide": {
+    "it": [
+      "@folder Roms/PS (.chd .cue .pbp, .m3u per più dischi)",
+      "@chip Bios (scph5501.bin, facoltativo)"
+    ],
+    "en": [
+      "@folder Roms/PS (.chd .cue .pbp, .m3u for several discs)",
+      "@chip Bios (scph5501.bin, optional)"
+    ],
+    "es": [
+      "@folder Roms/PS (.chd .cue .pbp, .m3u para varios discos)",
+      "@chip Bios (scph5501.bin, opcional)"
+    ],
+    "fr": [
+      "@folder Roms/PS (.chd .cue .pbp, .m3u pour plusieurs disques)",
+      "@chip Bios (scph5501.bin, facultatif)"
+    ],
+    "de": [
+      "@folder Roms/PS (.chd .cue .pbp, .m3u für mehrere Discs)",
+      "@chip Bios (scph5501.bin, optional)"
+    ],
+    "pt": [
+      "@folder Roms/PS (.chd .cue .pbp, .m3u para vários discos)",
+      "@chip Bios (scph5501.bin, opcional)"
+    ]
+  },
+  "guide_pad": [
+    ["#cross", "B"],
+    ["#circle", "A"],
+    ["#square", "Y"],
+    ["#triangle", "X"],
+    ["L1", "L1"],
+    ["R1", "R1"],
+    ["L2", "L2"],
+    ["R2", "R2"],
+    ["@dpad", "@dpad"],
+    ["Select", "SELECT"],
+    ["Start", "START"],
+    ["Menu", "MENU"]
+  ]
+}

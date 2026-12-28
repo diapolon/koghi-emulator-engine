@@ -1,0 +1,39 @@
+{
+  "name": "Game Boy Color",
+  "core": "gambatte_libretro",
+  "roms": "Roms/GBC",
+  "extensions": ["gbc", "gb", "zip"],
+  "kind": "console",
+  "art": "handheld",
+  "short": "GB Color",
+  "thumbnails": "Nintendo - Game Boy Color",
+  "order": 51,
+  "guide": {
+    "it": [
+      "@folder Roms/GBC (.gbc .gb .zip)"
+    ],
+    "en": [
+      "@folder Roms/GBC (.gbc .gb .zip)"
+    ],
+    "es": [
+      "@folder Roms/GBC (.gbc .gb .zip)"
+    ],
+    "fr": [
+      "@folder Roms/GBC (.gbc .gb .zip)"
+    ],
+    "de": [
+      "@folder Roms/GBC (.gbc .gb .zip)"
+    ],
+    "pt": [
+      "@folder Roms/GBC (.gbc .gb .zip)"
+    ]
+  },
+  "guide_pad": [
+    ["A", "A"],
+    ["B", "B"],
+    ["@dpad", "@dpad"],
+    ["Select", "SELECT"],
+    ["Start", "START"],
+    ["Menu", "MENU"]
+  ]
+}

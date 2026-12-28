@@ -1,0 +1,44 @@
+{
+  "name": "Neo Geo Pocket",
+  "core": "mednafen_ngp_libretro",
+  "roms": "Roms/NGP",
+  "extensions": [
+    "ngp",
+    "ngc",
+    "ngpc",
+    "npc",
+    "zip"
+  ],
+  "kind": "console",
+  "art": "handheld-wide",
+  "short": "NGP",
+  "thumbnails": "SNK - Neo Geo Pocket Color",
+  "order": 53,
+  "guide": {
+    "it": [
+      "@folder Roms/NGP (.ngp .ngc .zip)"
+    ],
+    "en": [
+      "@folder Roms/NGP (.ngp .ngc .zip)"
+    ],
+    "es": [
+      "@folder Roms/NGP (.ngp .ngc .zip)"
+    ],
+    "fr": [
+      "@folder Roms/NGP (.ngp .ngc .zip)"
+    ],
+    "de": [
+      "@folder Roms/NGP (.ngp .ngc .zip)"
+    ],
+    "pt": [
+      "@folder Roms/NGP (.ngp .ngc .zip)"
+    ]
+  },
+  "guide_pad": [
+    ["A", "A"],
+    ["B", "B"],
+    ["@dpad", "@dpad"],
+    ["Option", "START"],
+    ["Menu", "MENU"]
+  ]
+}

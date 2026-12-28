@@ -1,0 +1,51 @@
+{
+  "name": "Amiga",
+  "core": "puae_libretro",
+  "roms": "Roms/AMIGA",
+  "extensions": [
+    "adf",
+    "adz",
+    "dms",
+    "hdf",
+    "hdz",
+    "m3u",
+    "zip"
+  ],
+  "kind": "console",
+  "art": "pc",
+  "short": "Amiga",
+  "thumbnails": "Commodore - Amiga",
+  "order": 80,
+  "guide": {
+    "it": [
+      "@folder Roms/AMIGA (.adf .hdf .zip, .m3u per più dischetti)",
+      "@chip Bios (kick34005.A500, kick40068.A1200, facoltativo, senza si usa AROS)"
+    ],
+    "en": [
+      "@folder Roms/AMIGA (.adf .hdf .zip, .m3u for several floppies)",
+      "@chip Bios (kick34005.A500, kick40068.A1200, optional, without it AROS is used)"
+    ],
+    "es": [
+      "@folder Roms/AMIGA (.adf .hdf .zip, .m3u para varios disquetes)",
+      "@chip Bios (kick34005.A500, kick40068.A1200, opcional, sin él se usa AROS)"
+    ],
+    "fr": [
+      "@folder Roms/AMIGA (.adf .hdf .zip, .m3u pour plusieurs disquettes)",
+      "@chip Bios (kick34005.A500, kick40068.A1200, facultatif, sans lui AROS est utilisé)"
+    ],
+    "de": [
+      "@folder Roms/AMIGA (.adf .hdf .zip, .m3u für mehrere Disketten)",
+      "@chip Bios (kick34005.A500, kick40068.A1200, optional, ohne wird AROS genutzt)"
+    ],
+    "pt": [
+      "@folder Roms/AMIGA (.adf .hdf .zip, .m3u para várias disquetes)",
+      "@chip Bios (kick34005.A500, kick40068.A1200, opcional, sem ele usa-se o AROS)"
+    ]
+  },
+  "guide_pad": [
+    [
+      "Menu",
+      "MENU"
+    ]
+  ]
+}

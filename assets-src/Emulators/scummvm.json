@@ -1,0 +1,46 @@
+{
+  "name": "ScummVM",
+  "core": "scummvm_libretro",
+  "roms": "Roms/SCUMMVM",
+  "extensions": [
+    "scummvm"
+  ],
+  "folders": true,
+  "system_dir": "Cores/scummvm",
+  "kind": "console",
+  "art": "pc",
+  "short": "ScummVM",
+  "order": 75,
+  "guide": {
+    "it": [
+      "@folder Roms/SCUMMVM (una cartella per gioco)"
+    ],
+    "en": [
+      "@folder Roms/SCUMMVM (one folder per game)"
+    ],
+    "es": [
+      "@folder Roms/SCUMMVM (una carpeta por juego)"
+    ],
+    "fr": [
+      "@folder Roms/SCUMMVM (un dossier par jeu)"
+    ],
+    "de": [
+      "@folder Roms/SCUMMVM (ein Ordner pro Spiel)"
+    ],
+    "pt": [
+      "@folder Roms/SCUMMVM (uma pasta por jogo)"
+    ]
+  },
+  "guide_pad": [
+    [
+      "Menu",
+      "MENU"
+    ]
+  ],
+  "options": {
+    "scummvm_mapper_b": "RETROKE_LEFT_BUTTON",
+    "scummvm_mapper_a": "RETROKE_RIGHT_BUTTON",
+    "scummvm_mapper_l": "RETROK_RETURN",
+    "scummvm_mapper_r": "RETROK_SPACE"
+  }
+}

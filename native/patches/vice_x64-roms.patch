@@ -1,0 +1,203 @@
+diff -ru a/retrodep/embedded/c64embedded.c b/retrodep/embedded/c64embedded.c
+--- a/retrodep/embedded/c64embedded.c	2026-12-27 20:12:21.709671877 +0000
++++ b/retrodep/embedded/c64embedded.c	2026-12-27 20:12:21.808231000 +0000
+@@ -43,28 +43,21 @@
+ 
+ #include "viciipalette.h"
+ 
+-#include "c64basic.h"
+-#include "c64kernal.h"
+-#include "c64kernalgs.h"
+-#include "c64kernaled.h"
+-#include "c64kernalsx.h"
+-#include "c64kernaljp.h"
+-#include "c64chargen.h"
+-#include "c64chargenjp.h"
++#include "openroms.h"   /* generato da native/openroms */
+ #ifdef __XSCPU64__
+ #include "scpu64mem.h"
+ #include "scpu64kernal.h"
+ #endif
+ 
+ static embedded_t c64files[] = {
+-    { C64_BASIC_NAME, C64_BASIC_ROM_SIZE, C64_BASIC_ROM_SIZE, C64_BASIC_ROM_SIZE, basic64_rom },
+-    { C64_KERNAL_REV3_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, kernal64_rom },
+-    { C64_CHARGEN_NAME, C64_CHARGEN_ROM_SIZE, C64_CHARGEN_ROM_SIZE, C64_CHARGEN_ROM_SIZE, chargen_rom },
+-    { C64_KERNAL_GS64_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, kernal64gs_rom },
+-    { C64_KERNAL_4064_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, kernal64ed_rom },
+-    { C64_KERNAL_SX64_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, kernal64sx_rom },
+-    { C64_KERNAL_JAP_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, kernal64jp_rom },
+-    { C64_CHARGEN_JAP_NAME, C64_CHARGEN_ROM_SIZE, C64_CHARGEN_ROM_SIZE, C64_CHARGEN_ROM_SIZE, chargenjp_rom },
++    { C64_BASIC_NAME, C64_BASIC_ROM_SIZE, C64_BASIC_ROM_SIZE, C64_BASIC_ROM_SIZE, open_basic },
++    { C64_KERNAL_REV3_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, open_kernal },
++    { C64_CHARGEN_NAME, C64_CHARGEN_ROM_SIZE, C64_CHARGEN_ROM_SIZE, C64_CHARGEN_ROM_SIZE, open_chargen },
++    { C64_KERNAL_GS64_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, open_kernal },
++    { C64_KERNAL_4064_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, open_kernal },
++    { C64_KERNAL_SX64_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, open_kernal },
++    { C64_KERNAL_JAP_NAME, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, C64_KERNAL_ROM_SIZE, open_kernal },
++    { C64_CHARGEN_JAP_NAME, C64_CHARGEN_ROM_SIZE, C64_CHARGEN_ROM_SIZE, C64_CHARGEN_ROM_SIZE, open_chargen },
+ #ifdef __XSCPU64__
+     { "scpu64", SCPU64_SCPU64_ROM_MINSIZE, SCPU64_SCPU64_ROM_MAXSIZE, SCPU64_SCPU64_ROM_MAXSIZE, scpu64_rom },
+     { C64_CHARGEN_NAME, SCPU64_CHARGEN_ROM_SIZE, SCPU64_CHARGEN_ROM_SIZE, SCPU64_CHARGEN_ROM_SIZE, chargen_rom },
+@@ -101,7 +94,9 @@
+ size_t embedded_check_file(const char *name, unsigned char *dest, int minsize, int maxsize)
+ {
+     size_t retval;
++    static int once;
+ 
++    if (!once) { once = 1; koghi_user_roms(c64files); }
+     if ((retval = embedded_check_extra(name, dest, minsize, maxsize)) != 0) {
+         return retval;
+     }
+diff -ru a/retrodep/embedded.c b/retrodep/embedded.c
+--- a/retrodep/embedded.c	2026-12-27 20:12:21.701770432 +0000
++++ b/retrodep/embedded.c	2026-12-27 20:14:07.923122255 +0000
+@@ -35,6 +35,9 @@
+ #ifdef USE_EMBEDDED
+ #include <string.h>
+ #include <stdio.h>
++#include <stdlib.h>
++#include <strings.h>
++#include <dirent.h>
+ 
+ #include "embedded.h"
+ #include "driverom.h"
+@@ -47,44 +50,86 @@
+ #include "printer.h"
+ #endif
+ 
+-#include "drivedos1540.h"
+-#include "drivedos1541.h"
+-#include "drived1541II.h"
+-#include "drivedos1551.h"
+-#include "drivedos1570.h"
+-#include "drivedos1571.h"
+-#include "drived1571cr.h"
+-#include "drivedos1581.h"
+-#include "drivedos1001.h"
+-#include "drivedos2031.h"
+-#include "drivedos2040.h"
+-#include "drivedos3040.h"
+-#include "drivedos4040.h"
+-#include "drivedos9000.h"
+ #ifdef USE_PRINTER
+ #include "printermps803.h"
+ #include "printernl10cbm.h"
+ #endif
+ 
++extern char retro_system_directory[];
++
++/* nomi con cui si trovano di solito, oltre a quello di VICE; il confronto ignora maiuscole */
++static const char *const koghi_names[][16] = {
++    { "kernal-901227-03.bin", "kernal.901227-03.bin", "901227-03.bin", "kernal.rom", "kernal.bin", "kernal" },
++    { "basic-901226-01.bin", "basic.901226-01.bin", "901226-01.bin", "basic.rom", "basic.bin", "basic" },
++    { "chargen-901225-01.bin", "characters.901225-01.bin", "901225-01.bin", "chargen.rom", "chargen.bin", "chargen", "characters" },
++    { "dos1541-325302-01+901229-05.bin", "dos1541", "dos1541.rom", "dos1541.bin", "1541.rom", "1541.bin", "d1541.rom" },
++    { "dos1541ii-251968-03.bin", "dos1541ii", "d1541ii", "d1541ii.rom", "251968-03.bin", "1541-ii.251968-03.bin", "1541ii.rom",
++      "dos1541-325302-01+901229-05.bin", "dos1541", "dos1541.rom", "dos1541.bin", "1541.rom", "1541.bin", "d1541.rom" },
++    { "dos1571-310654-05.bin", "dos1571", "dos1571.rom", "310654-05.bin", "1571.rom" },
++    { "dos1581-318045-02.bin", "dos1581", "dos1581.rom", "318045-02.bin", "1581.rom" },
++};
++
++static uint8_t *koghi_read(const char *name, size_t size)
++{
++    static const char *const dirs[] = { "C64", "c64", "." };
++    char path[4096];
++    unsigned d;
++    for (d = 0; d < 3; d++) {
++        DIR *dir;
++        struct dirent *e;
++        snprintf(path, sizeof(path), "%s/%s", retro_system_directory, dirs[d]);
++        if (!(dir = opendir(path))) continue;
++        while ((e = readdir(dir)) != NULL) {
++            FILE *f;
++            uint8_t *data;
++            if (strcasecmp(e->d_name, name)) continue;
++            snprintf(path, sizeof(path), "%s/%s/%s", retro_system_directory, dirs[d], e->d_name);
++            if (!(f = fopen(path, "rb"))) continue;
++            data = malloc(size);
++            if (data && fread(data, 1, size, f) == size && fgetc(f) == EOF) { fclose(f); closedir(dir); return data; }
++            free(data);
++            fclose(f);
++        }
++        closedir(dir);
++    }
++    return NULL;
++}
++
++void koghi_user_roms(embedded_t *list)
++{
++    int i, k, out = 0;
++    for (i = 0; list[i].name != NULL; i++) {
++        uint8_t *data = koghi_read(list[i].name, list[i].size);
++        for (k = 0; !data && k < (int)(sizeof(koghi_names) / sizeof(koghi_names[0])); k++) {
++            int n;
++            if (strcmp(koghi_names[k][0], list[i].name)) continue;
++            for (n = 1; !data && n < 16 && koghi_names[k][n]; n++) data = koghi_read(koghi_names[k][n], list[i].size);
++        }
++        if (data) list[i].esrc = data;
++        if (list[i].esrc) list[out++] = list[i];
++    }
++    list[out].name = NULL;
++}
++
+ static embedded_t commonfiles[] = {
+ #ifdef USE_PRINTER
+     { MPS803_ROM_NAME, MAX_ROM_SIZE, MAX_ROM_SIZE, MAX_ROM_SIZE, printerdrv_mps803_rom },
+     { NL10_ROM_NAME, NL10_ROM_SIZE, NL10_ROM_SIZE, NL10_ROM_SIZE, printerdrv_nl10_rom },
+ #endif
+-    { DRIVE_ROM1540_NAME, DRIVE_ROM1540_SIZE, DRIVE_ROM1540_SIZE_EXPANDED, DRIVE_ROM1540_SIZE, drive_rom1540_rom },
+-    { DRIVE_ROM1541_NAME, DRIVE_ROM1541_SIZE, DRIVE_ROM1541_SIZE_EXPANDED, DRIVE_ROM1541_SIZE, drive_rom1541_rom },
+-    { DRIVE_ROM1541II_NAME, DRIVE_ROM1541II_SIZE, DRIVE_ROM1541II_SIZE_EXPANDED, DRIVE_ROM1541II_SIZE, drive_rom1541ii_rom },
+-    { DRIVE_ROM1551_NAME, DRIVE_ROM1551_SIZE, DRIVE_ROM1551_SIZE, DRIVE_ROM1551_SIZE, drive_rom1551_rom },
+-    { DRIVE_ROM1570_NAME, DRIVE_ROM1570_SIZE, DRIVE_ROM1570_SIZE, DRIVE_ROM1570_SIZE, drive_rom1570_rom },
+-    { DRIVE_ROM1571_NAME, DRIVE_ROM1571_SIZE, DRIVE_ROM1571_SIZE, DRIVE_ROM1571_SIZE, drive_rom1571_rom },
+-    { DRIVE_ROM1571CR_NAME, DRIVE_ROM1571CR_SIZE, DRIVE_ROM1571CR_SIZE, DRIVE_ROM1571CR_SIZE, drive_rom1571cr_rom },
+-    { DRIVE_ROM1581_NAME, DRIVE_ROM1581_SIZE, DRIVE_ROM1581_SIZE, DRIVE_ROM1581_SIZE, drive_rom1581_rom },
+-    { DRIVE_ROM1001_NAME, DRIVE_ROM1001_SIZE, DRIVE_ROM1001_SIZE, DRIVE_ROM1001_SIZE, drive_rom1001_rom },
+-    { DRIVE_ROM2031_NAME, DRIVE_ROM2031_SIZE, DRIVE_ROM2031_SIZE, DRIVE_ROM2031_SIZE, drive_rom2031_rom },
+-    { DRIVE_ROM2040_NAME, DRIVE_ROM2040_SIZE, DRIVE_ROM2040_SIZE, DRIVE_ROM2040_SIZE, drive_rom2040_rom },
+-    { DRIVE_ROM3040_NAME, DRIVE_ROM3040_SIZE, DRIVE_ROM3040_SIZE, DRIVE_ROM3040_SIZE, drive_rom3040_rom },
+-    { DRIVE_ROM4040_NAME, DRIVE_ROM4040_SIZE, DRIVE_ROM4040_SIZE, DRIVE_ROM4040_SIZE, drive_rom4040_rom },
+-    { DRIVE_ROM9000_NAME, DRIVE_ROM9000_SIZE, DRIVE_ROM9000_SIZE, DRIVE_ROM9000_SIZE, drive_rom9000_rom },
++    { DRIVE_ROM1540_NAME, DRIVE_ROM1540_SIZE, DRIVE_ROM1540_SIZE_EXPANDED, DRIVE_ROM1540_SIZE, NULL },
++    { DRIVE_ROM1541_NAME, DRIVE_ROM1541_SIZE, DRIVE_ROM1541_SIZE_EXPANDED, DRIVE_ROM1541_SIZE, NULL },
++    { DRIVE_ROM1541II_NAME, DRIVE_ROM1541II_SIZE, DRIVE_ROM1541II_SIZE_EXPANDED, DRIVE_ROM1541II_SIZE, NULL },
++    { DRIVE_ROM1551_NAME, DRIVE_ROM1551_SIZE, DRIVE_ROM1551_SIZE, DRIVE_ROM1551_SIZE, NULL },
++    { DRIVE_ROM1570_NAME, DRIVE_ROM1570_SIZE, DRIVE_ROM1570_SIZE, DRIVE_ROM1570_SIZE, NULL },
++    { DRIVE_ROM1571_NAME, DRIVE_ROM1571_SIZE, DRIVE_ROM1571_SIZE, DRIVE_ROM1571_SIZE, NULL },
++    { DRIVE_ROM1571CR_NAME, DRIVE_ROM1571CR_SIZE, DRIVE_ROM1571CR_SIZE, DRIVE_ROM1571CR_SIZE, NULL },
++    { DRIVE_ROM1581_NAME, DRIVE_ROM1581_SIZE, DRIVE_ROM1581_SIZE, DRIVE_ROM1581_SIZE, NULL },
++    { DRIVE_ROM1001_NAME, DRIVE_ROM1001_SIZE, DRIVE_ROM1001_SIZE, DRIVE_ROM1001_SIZE, NULL },
++    { DRIVE_ROM2031_NAME, DRIVE_ROM2031_SIZE, DRIVE_ROM2031_SIZE, DRIVE_ROM2031_SIZE, NULL },
++    { DRIVE_ROM2040_NAME, DRIVE_ROM2040_SIZE, DRIVE_ROM2040_SIZE, DRIVE_ROM2040_SIZE, NULL },
++    { DRIVE_ROM3040_NAME, DRIVE_ROM3040_SIZE, DRIVE_ROM3040_SIZE, DRIVE_ROM3040_SIZE, NULL },
++    { DRIVE_ROM4040_NAME, DRIVE_ROM4040_SIZE, DRIVE_ROM4040_SIZE, DRIVE_ROM4040_SIZE, NULL },
++    { DRIVE_ROM9000_NAME, DRIVE_ROM9000_SIZE, DRIVE_ROM9000_SIZE, DRIVE_ROM9000_SIZE, NULL },
+     { NULL }
+ };
+ 
+@@ -123,7 +168,9 @@
+ size_t embedded_check_extra(const char *name, unsigned char *dest, int minsize, int maxsize)
+ {
+     size_t retval;
++    static int once;
+ 
++    if (!once) { once = 1; koghi_user_roms(commonfiles); }
+     if ((retval = embedded_match_file(name, dest, minsize, maxsize, commonfiles)) != 0) {
+         return retval;
+     }
+diff -ru a/retrodep/embedded.h b/retrodep/embedded.h
+--- a/retrodep/embedded.h	2026-12-27 20:12:21.705959193 +0000
++++ b/retrodep/embedded.h	2026-12-27 20:12:21.806393470 +0000
+@@ -54,6 +54,10 @@
+     uint8_t *esrc;
+ } embedded_t;
+ 
++/* Koghi: le ROM Commodore non sono nel programma. Si cercano fra i file dell'utente; con "own" i dati gia' in esrc sono
++ * le ROM libere di open-roms, che valgono quando il file manca. Le voci senza dati spariscono dalla tabella. */
++extern void koghi_user_roms(embedded_t *list);
++
+ typedef struct embedded_palette_s {
+     char *name1;
+     char *name2;

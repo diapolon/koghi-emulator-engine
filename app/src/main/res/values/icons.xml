@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="c_nes">#c23b32</color>
+    <color name="c_snes">#6b5ca5</color>
+    <color name="c_gb">#6e7f3a</color>
+    <color name="c_gbc">#2f8f6b</color>
+    <color name="c_gba">#4450b0</color>
+    <color name="c_md">#2b5c9e</color>
+    <color name="c_sms">#a8324a</color>
+    <color name="c_gg">#3a7c94</color>
+    <color name="c_pce">#c9702b</color>
+    <color name="c_ps">#5a6472</color>
+    <color name="c_fbneo">#d0932b</color>
+    <color name="c_mame">#7a4a9c</color>
+    <color name="c_vb">#8c2230</color>
+    <color name="c_pokemini">#5f8a3c</color>
+    <color name="c_sg1000">#4a6a8a</color>
+    <color name="c_segacd">#264a80</color>
+    <color name="c_pcecd">#a85a20</color>
+    <color name="c_ngp">#3d6fa8</color>
+    <color name="c_ws">#6a7078</color>
+    <color name="c_wsc">#2f8a9c</color>
+    <color name="c_a2600">#8a5a34</color>
+    <color name="c_a7800">#9c4a3a</color>
+    <color name="c_lynx">#b07a2a</color>
+    <color name="c_coleco">#3f4a5c</color>
+    <color name="c_intv">#7a5a2c</color>
+    <color name="c_c64">#6a5aa8</color>
+    <color name="c_zx">#3a3f48</color>
+    <color name="c_msx">#2a6e8c</color>
+    <color name="c_amiga">#9a4b3c</color>
+    <color name="c_dos">#35507a</color>
+    <color name="c_scummvm">#4e7a3a</color>
+    <color name="c_engine">#f2b84b</color>
+</resources>

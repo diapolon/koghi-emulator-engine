@@ -1,0 +1,55 @@
+{
+  "name": "Commodore 64",
+  "core": "vice_x64_libretro",
+  "roms": "Roms/C64",
+  "extensions": [
+    "d64",
+    "t64",
+    "tap",
+    "prg",
+    "crt",
+    "g64",
+    "d81",
+    "zip"
+  ],
+  "kind": "console",
+  "art": "pc",
+  "short": "C64",
+  "thumbnails": "Commodore - 64",
+  "order": 78,
+  "guide": {
+    "it": [
+      "@folder Roms/C64 (.d64 .t64 .tap .prg .crt .zip)",
+      "@chip Bios/C64 (dos1541, per i dischi .d64)"
+    ],
+    "en": [
+      "@folder Roms/C64 (.d64 .t64 .tap .prg .crt .zip)",
+      "@chip Bios/C64 (dos1541, for .d64 disks)"
+    ],
+    "es": [
+      "@folder Roms/C64 (.d64 .t64 .tap .prg .crt .zip)",
+      "@chip Bios/C64 (dos1541, para los discos .d64)"
+    ],
+    "fr": [
+      "@folder Roms/C64 (.d64 .t64 .tap .prg .crt .zip)",
+      "@chip Bios/C64 (dos1541, pour les disquettes .d64)"
+    ],
+    "de": [
+      "@folder Roms/C64 (.d64 .t64 .tap .prg .crt .zip)",
+      "@chip Bios/C64 (dos1541, für .d64-Disketten)"
+    ],
+    "pt": [
+      "@folder Roms/C64 (.d64 .t64 .tap .prg .crt .zip)",
+      "@chip Bios/C64 (dos1541, para os discos .d64)"
+    ]
+  },
+  "guide_pad": [
+    [
+      "Menu",
+      "MENU"
+    ]
+  ],
+  "options": {
+    "vice_autoloadwarp": "enabled"
+  }
+}
