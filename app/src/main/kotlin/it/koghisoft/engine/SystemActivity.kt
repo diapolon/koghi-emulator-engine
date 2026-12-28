@@ -16,8 +16,14 @@ class SystemActivity : ListActivity() {
     private var note = ""
     private var paused: Set<String> = emptySet()
     private var fromIcon = true   // appena aperta dalla sua icona
+    private var wanted = false    // la schermata iniziale ha chiesto un gioco preciso
+    private var direct = false    // il gioco in corso è partito da lì: quando finisce si torna lì, non all'elenco
 
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); fromIcon = true }
+    // Se Android ha chiuso l'app durante la partita, al ritorno non si ricomincia dal gioco chiesto allora.
+    override fun onCreate(state: android.os.Bundle?) { super.onCreate(state); if (state != null) { fromIcon = false; direct = state.getBoolean("direct") } }
+    override fun onSaveInstanceState(out: android.os.Bundle) { super.onSaveInstanceState(out); out.putBoolean("direct", direct) }
+
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); fromIcon = true; direct = false; wanted = false }
 
     override fun onResume() {
         super.onResume()
@@ -26,7 +32,11 @@ class SystemActivity : ListActivity() {
         val s = Sys.of(intent.component) ?: return finish()
         // Uscendo con Home il gioco resta aperto: l'icona riporta li', non all'elenco.
         val icon = fromIcon; fromIcon = false
-        if (icon && engine.back(s, null)) return
+        val want = if (icon) intent.getStringExtra("game") else null
+        if (direct && !icon) { direct = false; engine.shelf.pushLater(); return finish() }
+        if (want != null) { if (engine.back(s, want)) { direct = true; return } }
+        else if (icon && engine.back(s, null)) return
+        wanted = want != null
         val keep = if (s == sys) roms.getOrNull(screen.sel)?.key else null
         sys = s
         engine.shelf.pushLater()
@@ -40,7 +50,18 @@ class SystemActivity : ListActivity() {
             val recent = all.filter { engine.lastPlayed(it) > 0 }.sortedByDescending { engine.lastPlayed(it) }.take(5)
             val list = recent + (all - recent.toSet()) + listOfNotNull(engine.test(s))
             val inPause = engine.paused(s)
-            runOnUiThread { if (s == sys) paused = inPause; if (s == sys) fill(s, list, keep) }
+            runOnUiThread {
+                if (s != sys) return@runOnUiThread
+                paused = inPause; fill(s, list, want ?: keep)
+                if (want == null || !front) return@runOnUiThread
+                val r = all.firstOrNull { it.key == want }
+                if (r != null) { play(r, true); if (!busy) wanted = false } else {
+                    wanted = false
+                    // Con la scheda tolta l'elenco è vuoto: il gioco potrebbe tornare.
+                    if (all.isNotEmpty()) engine.forget(s, want)
+                    Toast.makeText(this, R.string.not_found, Toast.LENGTH_LONG).show()
+                }
+            }
         }
     }
 
@@ -75,10 +96,10 @@ class SystemActivity : ListActivity() {
         if (busy) return
         // Senza BIOS lo schermo resterebbe nero: meglio dirlo prima.
         if (!r.test) engine.missingFor(r)?.let { return Toast.makeText(this, getString(R.string.no_bios, it), Toast.LENGTH_LONG).show() }
-        if (resume && engine.back(r.sys, r)) return
+        if (resume && engine.back(r.sys, r.key)) return
         busy = true
         val again = resume && engine.autoState(r).exists()
-        if (!engine.outside(r)) return engine.play(r, r.file, again)
+        if (!engine.outside(r)) return start(r, r.file, again)
         // Un gioco in una cartella scelta si copia la prima volta: con un CD ci vuole un po', e Indietro ferma tutto.
         cancel = false
         val from = System.currentTimeMillis(); var shown = 0L
@@ -87,13 +108,15 @@ class SystemActivity : ListActivity() {
                 engine.bring(r, { p -> val now = System.currentTimeMillis(); if (now - from > 400 && now - shown > 150) { shown = now; runOnUiThread { if (busy) { screen.note = getString(R.string.copying, (p * 100).toInt()); screen.invalidate() } } } }, { !cancel })
             } catch (_: Shelf.NoSpace) { failed(getString(R.string.no_space)); return@thread } catch (_: Exception) { null }
             if (f == null) { failed(if (cancel) null else getString(R.string.no_copy)); return@thread }
-            runOnUiThread { if (cancel || isFinishing || !front) { busy = false; header() } else engine.play(r, f, again) }
+            runOnUiThread { if (cancel || isFinishing || !front) { busy = false; header() } else start(r, f, again) }
         }
     }
 
+    private fun start(r: Rom, f: File, again: Boolean) { direct = wanted; wanted = false; engine.play(r, f, again) }
+
     @Volatile private var cancel = false
     private var front = false
-    private fun failed(why: String?) = runOnUiThread { busy = false; header(); why?.let { Toast.makeText(this, it, Toast.LENGTH_LONG).show() } }
+    private fun failed(why: String?) = runOnUiThread { busy = false; wanted = false; header(); why?.let { Toast.makeText(this, it, Toast.LENGTH_LONG).show() } }
 
     override fun onPause() { super.onPause(); front = false; cancel = true }
     override fun onBack() { if (busy) cancel = true else super.onBack() }

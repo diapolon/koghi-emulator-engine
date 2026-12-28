@@ -52,6 +52,12 @@
             android:autoRemoveFromRecents="true"
             android:taskAffinity="it.koghisoft.engine.game" />
 
+        <!-- Gli ultimi giochi per la schermata iniziale; decide lui a chi rispondere. -->
+        <provider
+            android:name=".RecentProvider"
+            android:authorities="it.koghisoft.engine.recent"
+            android:exported="true" />
+
         <!-- Un'app per emulatore: è così che i launcher li mostrano separati. -->
         <activity-alias
             android:name=".Nes"

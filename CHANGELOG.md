@@ -1,5 +1,9 @@
 # Novità
 
+## 0.12.0
+
+- La schermata iniziale di Koghi Game Launcher mostra gli ultimi giochi, con la copertina, e li riprende direttamente.
+
 ## 0.11.0
 
 - Una cartella sola per tutto: se è vuota l'app la prepara, con Roms, Bios e Saves.

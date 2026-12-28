@@ -132,7 +132,22 @@ class Engine(val ctx: Context) {
         set(v) = sp.edit().putBoolean("tests", v).apply()
 
     fun lastPlayed(r: Rom) = sp.getLong("last:${r.sys.id}/${r.key}", 0)
-    private fun played(r: Rom) = "last:${r.sys.id}/${r.key}".let { sp.edit().putLong(it, System.currentTimeMillis()).putString("trying", it).putString("file:${r.sys.id}/${r.key}", r.file.path).apply() }
+    private fun played(r: Rom) = "last:${r.sys.id}/${r.key}".let { sp.edit().putLong(it, System.currentTimeMillis()).putString("trying", it).putString("file:${r.sys.id}/${r.key}", r.file.path).putString("title:${r.sys.id}/${r.key}", r.title).apply() }
+
+    class Recent(val sys: Sys, val key: String, val title: String, val time: Long, val paused: Boolean)
+
+    /** Gli ultimi giochi aperti, piu' quelli in [also] ("snes/Nome"), dal piu' recente. */
+    fun recent(max: Int, also: Set<String>): List<Recent> {
+        val last = sp.all.mapNotNull { (k, v) -> if (k.startsWith("last:") && v is Long && v > 0 && !k.endsWith("/koghi-test")) k.substring(5) to v else null }.sortedByDescending { it.second }
+        return last.filterIndexed { i, (id, _) -> i < max || id in also }.mapNotNull { (id, t) ->
+            val s = Sys.entries.firstOrNull { it.id == id.substringBefore('/') } ?: return@mapNotNull null
+            val k = id.substringAfter('/')
+            Recent(s, k, sp.getString("title:$id", null) ?: (if (s.arcade) titles(s)[k.lowercase()] else null)?.ifEmpty { null } ?: k, t, File(home, "Saves/${s.id}/$k.auto.state").exists())
+        }
+    }
+
+    /** Un gioco che non c'e' piu' non va riproposto. */
+    fun forget(s: Sys, key: String) = sp.edit().remove("last:${s.id}/$key").apply()
 
     // ------------------------------------------------------------ cartelle
 
@@ -292,7 +307,8 @@ class Engine(val ctx: Context) {
     // ------------------------------------------------------------ immagini
 
     val images get() = File(home, "Images")
-    fun cover(r: Rom): File? = if (r.test) null else Covers.cover(images, r.sys.id, r.key)
+    fun cover(r: Rom): File? = if (r.test) null else cover(r.sys, r.key)
+    fun cover(s: Sys, key: String): File? = Covers.cover(images, s.id, key)
 
     /** Scarica le immagini che mancano, per un emulatore o ([s] = null) per tutti. */
     fun covers(s: Sys?) = Covers.start(images, s?.id) {
@@ -377,16 +393,17 @@ class Engine(val ctx: Context) {
         Os.symlink(to.path, at.path)
     }
 
-    private fun mark(r: Rom) = android.net.Uri.Builder().scheme("koghi").authority(r.sys.id).appendPath(r.key).build()
+    private fun mark(s: Sys, key: String) = android.net.Uri.Builder().scheme("koghi").authority(s.id).appendPath(key).build()
+    private fun mark(r: Rom) = mark(r.sys, r.key)
 
     private fun games() = ctx.getSystemService(ActivityManager::class.java).appTasks
         .filter { t -> runCatching { t.taskInfo.baseIntent.component?.className == PlayActivity::class.java.name }.getOrDefault(false) }
 
-    /** Il gioco ancora aperto in secondo piano: lo si riporta davanti invece di farlo ripartire. [r] null = qualunque di [s]. */
-    fun back(s: Sys, r: Rom?): Boolean {
+    /** Il gioco ancora aperto in secondo piano: lo si riporta davanti invece di farlo ripartire. [key] null = qualunque di [s]. */
+    fun back(s: Sys, key: String?): Boolean {
         val alive = ctx.getSystemService(ActivityManager::class.java).runningAppProcesses.orEmpty().any { it.processName.endsWith(":play") }
         if (!alive) return false
-        val t = games().firstOrNull { val d = it.taskInfo.baseIntent.data; d?.authority == s.id && (r == null || d == mark(r)) } ?: return false
+        val t = games().firstOrNull { val d = it.taskInfo.baseIntent.data; d?.authority == s.id && (key == null || d == mark(s, key)) } ?: return false
         return runCatching { t.moveToFront() }.isSuccess
     }
 

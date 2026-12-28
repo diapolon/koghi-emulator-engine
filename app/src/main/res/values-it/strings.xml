@@ -99,6 +99,7 @@
     <string name="no_bios">Manca il BIOS: %1$s. Va nella cartella Bios</string>
     <string name="yes">Sì</string>
     <string name="no">No</string>
+    <string name="not_found">Non trovo più questo gioco</string>
     <plurals name="games">
         <item quantity="one">%d gioco</item>
         <item quantity="other">%d giochi</item>

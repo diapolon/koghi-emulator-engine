@@ -99,6 +99,7 @@
     <string name="no_bios">Missing BIOS: %1$s. It goes in the Bios folder</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
+    <string name="not_found">This game is no longer there</string>
     <plurals name="games">
         <item quantity="one">%d game</item>
         <item quantity="other">%d games</item>
